@@ -63,11 +63,11 @@ Each policy mean
 * skip: No change, keep it as `http://www.mozilla.org/firefox-logo.png`.
 * empty: Make it an empty string, that is remove it.
 * sourcehost: Change to `http://www.example.com/`, because host is `www.example.com`.
-* sourcedomain: Change to `http://example.com/`, because the domain is `example.org`.
+* sourcedomain: Change to `http://example.com/`, because the domain is `example.com`.
 * targethost: Change to `http://www.mozilla.org/`, like _sourcehost_.
 * targetdomain: Change to `http://mozilla.org/`, like _sourcedomain_.
 
-Note that if the url is IP address like `http://127.0.0.1/index.html', `sourcedomain`/`targetdomain` just like `sourcehost`/`targethost`.
+Note that if the url is IP address like `http://127.0.0.1/index.html', sourcedomain/targetdomain just like sourcehost/targethost.
 
 ## Priority
 

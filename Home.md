@@ -67,7 +67,7 @@ Each policy mean
 * targethost: Change to `http://www.mozilla.org/`, like _sourcehost_.
 * targetdomain: Change to `http://mozilla.org/`, like _sourcedomain_.
 
-Note that if the url is IP address like `http://127.0.0.1/index.html', sourcedomain/targetdomain just like sourcehost/targethost.
+Note that if the url is IP address like `http://127.0.0.1/index.html`, sourcedomain/targetdomain just like sourcehost/targethost.
 
 ## Priority
 

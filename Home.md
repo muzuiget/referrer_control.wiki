@@ -98,7 +98,7 @@ The text is a json text, here is example:
 
 The json is a Array with policy object, the policy object has keys `source`, `target`, `value`.
 
-* `source` and `target` is wildcard, if starts with and ends with `/`, then is regular expression, for example, `"*.disqus.com/*" is equls to `"/^.*.disqus.com\/.*$/"`. If the key is ignore, mean any url, but at least have one.
+* `source` and `target` is wildcard, if starts with and ends with `/`, then is regular expression, for example, `"*.disqus.com/*"` is equls to `"/^.*.disqus.com\/.*$/"`. If the key is ignore, mean any url, but at least have one.
 
 * `value` can be policy string which mention in Policy section above. Also can be custom url, must starts with `http://` or `https://`.
 

@@ -49,7 +49,7 @@ No, because one is `www.example.com`, another is `www.mozilla.org`.
 * source: `http://cdn.example.com/index.html`
 * target: `http://static.example.com/image.png`
 
-Depend on option "Treat subdomains as different domains", aka _stict mode_. If check, the result is no, otherwise yes.
+Depend on option "Treat subdomains as different domains", aka _stict mode_. If the option is checked, the result is no, otherwise yes.
 
 ## Policy
 

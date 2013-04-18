@@ -74,10 +74,10 @@ Note that if the url is IP address like `http://127.0.0.1/index.html`, sourcedom
 Some sites functions may rely on the `Referer` string, so if you find any page broken, you can
 
 * Just deactivate the button let the extension stop working.
-* Switch the default policy, find if it work on antoher policy.
+* Switch the default policy, find if it work on another policy.
 * Write a custom policies for that site.
 
-Custom policies have higher priority than default policy. That is if don't find any match custom policy, then use default one.
+Custom policies have higher priority than default policy. That is if don't find any match custom policy, then use default policy.
 
 ## Custom Policies
 

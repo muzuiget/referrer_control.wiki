@@ -26,6 +26,8 @@ When you visit this page, Firefox will send http request like:
 
 In extension term, `http://www.example.com/index.html` call _source_. and `http://www.mozilla.org/firefox-logo.png` call _target_.
 
+The extension only modify or remove exists header, it won't add it if not exists, the header always add by Firefox inner policy.
+
 ## Same Domains
 
 Same domains mean _source_ and _target_ their domains  whether the same, but note the root domain and sub-domain situations.
@@ -62,12 +64,12 @@ Each policy mean
 
 * skip: No change, keep it as `http://www.mozilla.org/firefox-logo.png`.
 * empty: Make it an empty string, that is remove it.
-* sourcehost: Change to `http://www.example.com/`, because host is `www.example.com`.
-* sourcedomain: Change to `http://example.com/`, because the domain is `example.com`.
-* targethost: Change to `http://www.mozilla.org/`, like _sourcehost_.
-* targetdomain: Change to `http://mozilla.org/`, like _sourcedomain_.
+* source host: Change to `http://www.example.com/`, because host is `www.example.com`.
+* source domain: Change to `http://example.com/`, because the domain is `example.com`.
+* target host: Change to `http://www.mozilla.org/`, like _source host_.
+* target domain: Change to `http://mozilla.org/`, like _source domain_.
 
-Note that if the url is IP address like `http://127.0.0.1/index.html`, sourcedomain/targetdomain just like sourcehost/targethost.
+Note that if the url is IP address like `http://127.0.0.1/index.html`, _source domain_ and _target domain_ just like _source host_ and _target host_.
 
 ## Priority
 
@@ -75,33 +77,22 @@ Some sites functions may rely on the `Referer` string, so if you find any page b
 
 * Just deactivate the button let the extension stop working.
 * Switch the default policy, find if it work on another policy.
-* Write a custom policies for that site.
+* Write a custom rule for that site.
 
-Custom policies have higher priority than default policy. That is if don't find any match custom policy, then use default policy.
+Custom rules have higher priority than default policy. That is if don't find any match custom rule, then use default policy.
 
-## Custom Policies
+## Custom Rules
 
-Currently just provide a textarea to custom. Later version may provide a better GUI.
+There GUI tools for manager custom rules. Each rule have follow fields:
 
-The text is a json text, here is example:
+* source
+* target
+* value
+* comment
 
-    [
-    {
-        "source": "*.google.com/search*",
-        "value": "empty"
-    },
-    {
-        "target": "*.disqus.com/*",
-        "value": "skip"
-    }
-    ]
+_source_ and _target_ is wildcard, it should match the whole url. If starts with and ends with `/`, then is treat as regular expression.
 
-The json is a Array with policy object, the policy object has keys `source`, `target`, `value`.
+For example, `"*.disqus.com/*"` is equls to `"/^.*.disqus.com\/.*$/"`.
 
-* `source` and `target` is wildcard, if starts with and ends with `/`, then is regular expression, for example, `"*.disqus.com/*"` is equls to `"/^.*.disqus.com\/.*$/"`. If the key is ignore, mean any url, but at least have one.
-
-* `value` can be policy string which mention in Policy section above. Also can be custom url, must starts with `http://` or `https://`.
-
-If you want to see format error, you can run Firefox in terminal, see the output.
 
 

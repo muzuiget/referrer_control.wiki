@@ -63,7 +63,7 @@ Suppose in this case
 Each policy mean
 
 * skip: No change, keep it as `http://www.mozilla.org/firefox-logo.png`.
-* empty: Make it an empty string, that is remove it.
+* remove: Don't send the header.
 * source host: Change to `http://www.example.com/`, because host is `www.example.com`.
 * source domain: Change to `http://example.com/`, because the domain is `example.com`.
 * target host: Change to `http://www.mozilla.org/`, like _source host_.

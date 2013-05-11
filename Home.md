@@ -30,7 +30,7 @@ The extension only modify or remove exists header, it won't add it if not exists
 
 ## Same Domains
 
-There are a option "ignore same domains request", that is "only handle the third-party request" or "only handle the cross-site request".
+There are a option "ignore same domains request", that is "only handle third-party request" or "only handle cross-site request".
 
 Same domains mean _source_ and _target_ their domains  whether the same, but note the base domain and sub-domain situations.
 

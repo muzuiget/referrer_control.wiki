@@ -51,7 +51,7 @@ No, because one is `www.example.com`, another is `www.mozilla.org`.
 **example 3:**
 
 * source: `http://www.example.com/index.html`
-* target: `http://www.example.com.hk/image.png`
+* target: `http://www.example.com.hk/index.html`
 
 No, because one base domain is `example.com`, another is `example.com.hk`.
 

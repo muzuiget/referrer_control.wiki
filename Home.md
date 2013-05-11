@@ -39,28 +39,28 @@ Same domains mean _source_ and _target_ their domains  whether the same, but not
 * source: `http://www.example.com/index.html`
 * target: `http://www.example.com/test.html`
 
-Yes, because both are `www.example.com`.
+Yes, because the domain both are `www.example.com`.
 
 **example 2:**
 
 * source: `http://www.example.com/index.html`
 * target: `http://www.mozilla.org/firefox-logo.png`
 
-No, because one is `www.example.com`, another is `www.mozilla.org`.
+No, because base domain is not the same, one is `www.example.com`, another is `www.mozilla.org`.
 
 **example 3:**
 
 * source: `http://www.example.com/index.html`
 * target: `http://www.example.com.hk/index.html`
 
-No, because one base domain is `example.com`, another is `example.com.hk`.
+No, because base domain is not the same, one is `example.com`, another is `example.com.hk`.
 
 **example 4:**
 
 * source: `http://cdn.example.com/index.html`
 * target: `http://static.example.com/image.png`
 
-Depend on option "Treat subdomains as different domains", aka _stict mode_. If the option is checked, the result is no, otherwise yes.
+Base domain is the same, but the subdomain part is not. So depend on option "Treat subdomains as different domains", aka _stict mode_. If the option is checked, the result is no, otherwise yes.
 
 
 

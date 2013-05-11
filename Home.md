@@ -30,7 +30,9 @@ The extension only modify or remove exists header, it won't add it if not exists
 
 ## Same Domains
 
-Same domains mean _source_ and _target_ their domains  whether the same, but note the root domain and sub-domain situations.
+There are a option "ignore same domains request", that is "only handle the third-party request" or "only handle the cross-site request".
+
+Same domains mean _source_ and _target_ their domains  whether the same, but note the base domain and sub-domain situations.
 
 **example 1:**
 
@@ -48,10 +50,19 @@ No, because one is `www.example.com`, another is `www.mozilla.org`.
 
 **example 3:**
 
+* source: `http://www.example.com/index.html`
+* target: `http://www.example.com.hk/image.png`
+
+No, because one base domain is `example.com`, another is `example.com.hk`.
+
+**example 4:**
+
 * source: `http://cdn.example.com/index.html`
 * target: `http://static.example.com/image.png`
 
 Depend on option "Treat subdomains as different domains", aka _stict mode_. If the option is checked, the result is no, otherwise yes.
+
+
 
 ## Policy
 

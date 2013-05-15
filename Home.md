@@ -62,8 +62,6 @@ No, because base domain is not the same, one is `example.com`, another is `examp
 
 Base domain is the same, but the subdomain part is not. So depend on option "Treat subdomains as different domains", aka _stict mode_. If the option is checked, the result is no, otherwise yes.
 
-
-
 ## Policy
 
 Suppose in this case
@@ -73,12 +71,13 @@ Suppose in this case
 
 Each policy mean
 
-* skip: No change, keep it as `http://www.mozilla.org/firefox-logo.png`.
+* skip: No change, keep it as `http://www.example.com/index.html`.
 * remove: Don't send the header.
 * source host: Change to `http://www.example.com/`, because host is `www.example.com`.
-* source domain: Change to `http://example.com/`, because the domain is `example.com`.
+* source domain: Change to `http://example.com/`, because the base domain is `example.com`.
 * target host: Change to `http://www.mozilla.org/`, like _source host_.
 * target domain: Change to `http://mozilla.org/`, like _source domain_.
+* target url: Change to `http://www.mozilla.org/firefox-logo.png`.
 
 Note that if the url is IP address like `http://127.0.0.1/index.html`, _source domain_ and _target domain_ just like _source host_ and _target host_.
 

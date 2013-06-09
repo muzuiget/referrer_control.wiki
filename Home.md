@@ -6,7 +6,7 @@ At first, you must know what is [Referer][].
 
 ## Term
 
-Suppose there are a html page `http://www.example.com/index.html`, it include a image, it's source look like:
+Suppose there are a html page `http://www.example.com/index.html`, it include a image and a link, it's source look like:
 
     <!DOCTYPE html>
     <html>
@@ -15,14 +15,23 @@ Suppose there are a html page `http://www.example.com/index.html`, it include a 
     </head>
     <body>
         <img src="http://www.mozilla.org/firefox-logo.png"/>
+        <a href="http://www.mozilla.org/">Link</a>
     </body>
     </html>
 
-When you visit this page, Firefox will send http request like:
+When you visit this page, Firefox will send a http request to get the image, the data what browser like:
 
     GET /firefox-logo.png HTTP/1.1
     Host: www.mozilla.org
     Referer: http://www.example.com/index.html
+
+When you click the link, it's similar:
+
+    GET / HTTP/1.1
+    Host: www.mozilla.org
+    Referer: http://www.example.com/index.html
+
+The `Referer` line tell the server which page referrer the image and where you come from.
 
 In extension term, `http://www.example.com/index.html` call _source_. and `http://www.mozilla.org/firefox-logo.png` call _target_.
 

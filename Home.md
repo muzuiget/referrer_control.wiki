@@ -111,7 +111,7 @@ There GUI tools for manager custom rules. Each rule have follow fields:
 
 _source_ and _target_ is wildcard, it should match the whole url. If starts with and ends with `/`, then is treat as regular expression.
 
-For example, `*.disqus.com/*` is equls to `/^.*.disqus.com\/.*$/`.
+For example, `http://*.disqus.com/*` is equls to `/^http:\/\/.*.disqus.com\/.*$/`.
 
 
 

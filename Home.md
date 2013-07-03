@@ -100,7 +100,7 @@ Some sites functions may rely on the `Referer` string, so if you find any page b
 
 Custom rules have higher priority than default policy. That is if don't find any match custom rule, then use default policy.
 
-## Custom Rules
+## Rules
 
 There GUI tools for manager custom rules. Each rule have follow fields:
 

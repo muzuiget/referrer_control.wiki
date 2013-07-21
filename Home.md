@@ -109,9 +109,16 @@ There GUI tools for manager custom rules. Each rule have follow fields:
 * value
 * comment
 
-_source_ and _target_ is wildcard, it should match the whole url. If starts with and ends with `/`, then is treat as regular expression.
+_source_ and _target_ is wildcard or regular expression, both should **match the whole url**. 
 
-For example, `http://*.disqus.com/*` is equls to `/^http:\/\/.*.disqus.com\/.*$/`.
+If starts with and ends with `/`, then is treat as regular expression, otherwise is wildcard.
 
+Wildcard finally will be compile to regular expression, so there are no performance difference.
+
+For example, `http://*.google.com/*` is equals to `/^http:\/\/.*.google.com\/.*$/`.
+
+Notice, if you use wildcard `http://*.google.com/*`, it just match the subdomains url, not include the base domain *google.com*, so if you want to match the base domain, you must add another rule, then set the value to `http://google.com/*`.
+
+Or you can use regular expression `/https?://(google\.com|.+.google\.com)/.*/`, this also can match http and https protocol.
 
 

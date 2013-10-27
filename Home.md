@@ -54,9 +54,6 @@ But some people need the extension add Referer header in this type request. For 
 
 So, there is an option "handle blank source request" in preference. When it is checked, extension will add the Referer header for this type request according to default policy and site-spec rules.
 
-
-In extension term, call these requests as "blank source request".
-
 ## Same Domains
 
 There are a option "ignore same domains request", that is "only handle third-party request" or "only handle cross-site request".

@@ -82,11 +82,11 @@ According to the web standard, in some situations, Firefox won't add Referer hea
 
 The request create by these situations call "blank source request" in extension term.
 
-Because there are no Referer header be send to server, there are no privacy problem. If add one, maybe it will break the page. So by default, the extension skip handle these type requests, let them go immediately.
+Because there are no Referer header be send to server, there are no privacy problem. If add one, maybe it will break the page. So by default, the extension ignore these type requests, let them go immediately.
 
 But some people need the extension add Referer header in this type request. For example, a web developer is hacking a referrer-protected web api url, he constructing the url in his program, debug the url arguments in location bar to review the response.
 
-So, there is an option "handle blank source request" in preference. When it is checked, extension will add the Referer header for this type request according to default policy and site-spec rules.
+So, there is an option "handle blank source request" in preference. When it is checked, extension will not ignore blank source request, handle it too.
 
 ## Policy
 

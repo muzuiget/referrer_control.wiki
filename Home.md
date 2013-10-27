@@ -35,7 +35,27 @@ The `Referer` line tell the server which page referrer the image and where you c
 
 In extension term, `http://www.example.com/index.html` call _source_. and `http://www.mozilla.org/firefox-logo.png` call _target_.
 
-The extension only modify or remove exists header, it won't add it if not exists, the header always add by Firefox inner policy.
+## Blank Source Request
+
+According to the web standard, in some situations, Firefox won't add Referer header the http request. 
+
+For example:
+
+* Type or paste the url in location bar, hit Enter to open it.
+* Open url from bookmark/history.
+* Open url by OS or desktop application.
+* Source url is "https://" protocol , but the target url is "http://" protocol.
+
+The request create by these situations call "blank source request" in extension term.
+
+Because there are no Referer header be send to server, there are no privacy problem. If add one, maybe it will break the page. So by default, the extension skip handle these type requests, let them go directly immediately.
+
+But some people need the extension add Referer header in this type request. For example, a web developer is hacking a referrer-protected web api url, he constructing the url in his program, debug the url arguments in localtion bar to review the response.
+
+So, there is an option "handle blank source request" in preference. When it is checked, extension will add the Referer header for this type request according to default policy and site-spec rules.
+
+
+In extension term, call these requests as "blank source request".
 
 ## Same Domains
 

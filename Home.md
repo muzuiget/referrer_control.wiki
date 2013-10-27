@@ -35,25 +35,6 @@ The `Referer` line tell the server which page referrer the image and where you c
 
 In extension term, `http://www.example.com/index.html` call _source_. and `http://www.mozilla.org/firefox-logo.png` call _target_.
 
-## Blank Source Request
-
-According to the web standard, in some situations, Firefox won't add Referer header the http request. 
-
-For example:
-
-* Type or paste the url in location bar, hit Enter to open it.
-* Open url from bookmark/history.
-* Open url by OS or desktop application.
-* Source url is "https://" protocol , but the target url is "http://" protocol.
-
-The request create by these situations call "blank source request" in extension term.
-
-Because there are no Referer header be send to server, there are no privacy problem. If add one, maybe it will break the page. So by default, the extension skip handle these type requests, let them go directly immediately.
-
-But some people need the extension add Referer header in this type request. For example, a web developer is hacking a referrer-protected web api url, he constructing the url in his program, debug the url arguments in localtion bar to review the response.
-
-So, there is an option "handle blank source request" in preference. When it is checked, extension will add the Referer header for this type request according to default policy and site-spec rules.
-
 ## Same Domains
 
 There are a option "ignore same domains request", that is "only handle third-party request" or "only handle cross-site request".
@@ -87,6 +68,25 @@ No, because base domain is not the same, one is `example.com`, another is `examp
 * target: `http://static.example.com/image.png`
 
 Base domain is the same, but the subdomain part is not. So depend on option "Treat subdomains as different domains", aka _stict mode_. If the option is checked, the result is no, otherwise yes.
+
+## Blank Source Request
+
+What about if the source url is blank? 
+
+According to the web standard, in some situations, Firefox won't add Referer header the http request. 
+
+* Type or paste the url in location bar, hit Enter to open it.
+* Open url from bookmark/history.
+* Open url by OS or desktop application.
+* Source url is "https://" protocol , but the target url is "http://" protocol.
+
+The request create by these situations call "blank source request" in extension term.
+
+Because there are no Referer header be send to server, there are no privacy problem. If add one, maybe it will break the page. So by default, the extension skip handle these type requests, let them go directly immediately.
+
+But some people need the extension add Referer header in this type request. For example, a web developer is hacking a referrer-protected web api url, he constructing the url in his program, debug the url arguments in location bar to review the response.
+
+So, there is an option "handle blank source request" in preference. When it is checked, extension will add the Referer header for this type request according to default policy and site-spec rules.
 
 ## Policy
 

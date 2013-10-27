@@ -69,7 +69,7 @@ No, because base domain is not the same, one is `example.com`, another is `examp
 
 Base domain is the same, but the subdomain part is not. So depend on option "Treat subdomains as different domains", aka _stict mode_. If the option is checked, the result is no, otherwise yes.
 
-## Blank Source Request
+## Blank Source
 
 What about if the source url is blank? 
 

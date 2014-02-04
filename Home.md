@@ -52,7 +52,7 @@ Because there are no Referer header be send to server, there are no privacy prob
 
 But some people need the extension add Referer header in this type request. For example, a web developer is hacking a referrer-protected web api url, he constructing the url in his program, debug the url arguments in location bar to review the response.
 
-So, there is an option "handle blank source request" in preference. When it is checked, extension will not ignore blank source request, handle it too.
+So, there is an option "ignore blank source request" in preference. When it is unchecked, extension will handle these type requests as well.
 
 ## Same Domains
 

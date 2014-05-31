@@ -136,6 +136,6 @@ For example, `http://*.google.com/*` is equals to `/^http:\/\/.*.google.com\/.*$
 
 Notice, if you use wildcard `http://*.google.com/*`, it just match the subdomains url, not include the base domain *google.com*, so if you want to match the base domain, you must add another rule, then set the value to `http://google.com/*`.
 
-Or you can use regular expression `/https?://(google\.com|.+.google\.com)/.*/`, this also can match http and https protocol.
+Or you can use regular expression `/^https?://(?:[^/]+\.)*google\.com/.*$/`, this also can match http and https protocol.
 
 

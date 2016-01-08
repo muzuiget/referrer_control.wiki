@@ -2,7 +2,7 @@
 
 First, you must understand the concept of a [Referer][].
 
-[Referer]: http://en.wikipedia.org/wiki/HTTP_referer
+[Referer]: http://wikipedia.org/wiki/HTTP_referer
 
 ## Term
 

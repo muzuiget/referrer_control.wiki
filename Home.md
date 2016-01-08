@@ -1,6 +1,6 @@
 # Referrer Control
 
-At first, you must know what is [Referer][].
+First, you must understand the concept of a [Referer][].
 
 [Referer]: http://en.wikipedia.org/wiki/HTTP_referer
 

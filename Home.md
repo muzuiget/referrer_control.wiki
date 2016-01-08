@@ -52,11 +52,11 @@ Because there are no Referer header to be sent to the server, there are no priva
 
 But some people need the extension add Referer header in this type request. For example, a web developer is working with a referrer-protected web API URL; he is constructing the URL in his program, and is debugging the URL arguments in the location bar to review the response.
 
-So, there is an option "ignore blank source request" in preference. When it is unchecked, the extension will handle these type requests as well.
+So, there is an option "Ignore blank source request" in the preferences. When it is unchecked, the extension will handle these type requests as well.
 
 ## Same Domains
 
-There is an option "ignore same domains request", that is "only handle third-party request" or "only handle cross-site request".
+There is an option "Ignore same domains request", that is "only handle third-party request" or "only handle cross-site request".
 
 Same domains mean _source_ and _target_ domains are the same, but note the base domain and sub-domain situations.
 

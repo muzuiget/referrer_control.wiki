@@ -6,7 +6,7 @@ At first, you must know what is [Referer][].
 
 ## Term
 
-Suppose there are a html page `http://www.example.com/index.html`, it include a image and a link, it's source look like:
+Suppose there is an HTML page `http://www.example.com/index.html`, and it includes an image and a link, and it's source looks like:
 
     <!DOCTYPE html>
     <html>
@@ -19,46 +19,46 @@ Suppose there are a html page `http://www.example.com/index.html`, it include a 
     </body>
     </html>
 
-When you visit this page, Firefox will send a http request to get the image, the data what browser like:
+When you visit this page, Firefox will send an HTTP request to get the image, like this:
 
     GET /firefox-logo.png HTTP/1.1
     Host: www.mozilla.org
     Referer: http://www.example.com/index.html
 
-When you click the link, it's similar:
+When you click the link, it is similar:
 
     GET / HTTP/1.1
     Host: www.mozilla.org
     Referer: http://www.example.com/index.html
 
-The `Referer` line tell the server which page referrer the image and where you come from.
+The `Referer` line tells the server which page referred the image and where you come from.
 
-In extension term, `http://www.example.com/index.html` call _source_. and `http://www.mozilla.org/firefox-logo.png` call _target_.
+In extension terms, `http://www.example.com/index.html` is called the _source_. and `http://www.mozilla.org/firefox-logo.png` is called the _target_.
 
 ## Blank Source
 
-What about if the source url is blank? 
+What about if the source URL is blank? 
 
-According to the web standard, in some situations, Firefox won't add Referer header the http request. 
+According to the web standard, in some situations, Firefox won't add Referer header the http request: 
 
-* Type or paste the url in location bar, hit Enter to open it.
-* Open url from bookmark/history.
-* Open url by OS or desktop application.
-* Source url is "https://" protocol , but the target url is "http://" protocol.
+* Type or paste the URL in location bar, then hit `Enter` to open it.
+* Open the URL from bookmark/history.
+* Open URL by another application.
+* Source URL uses the "https://" protocol , but the target URL uses the "http://" protocol.
 
-The request create by these situations call "blank source request" in extension term.
+The request created by these situations call "blank source request" in extension terms.
 
-Because there are no Referer header be send to server, there are no privacy problem. If add one, maybe it will break the page. So by default, the extension ignore these type requests, let them go immediately.
+Because there are no Referer header to be sent to the server, there are no privacy problems. If add a Referer, it may break the page. So by default, the extension ignore these type requests, and lets them go immediately.
 
-But some people need the extension add Referer header in this type request. For example, a web developer is hacking a referrer-protected web api url, he constructing the url in his program, debug the url arguments in location bar to review the response.
+But some people need the extension add Referer header in this type request. For example, a web developer is working with a referrer-protected web API URL; he is constructing the URL in his program, and is debugging the URL arguments in the location bar to review the response.
 
-So, there is an option "ignore blank source request" in preference. When it is unchecked, extension will handle these type requests as well.
+So, there is an option "ignore blank source request" in preference. When it is unchecked, the extension will handle these type requests as well.
 
 ## Same Domains
 
-There are a option "ignore same domains request", that is "only handle third-party request" or "only handle cross-site request".
+There is an option "ignore same domains request", that is "only handle third-party request" or "only handle cross-site request".
 
-Same domains mean _source_ and _target_ their domains  whether the same, but note the base domain and sub-domain situations.
+Same domains mean _source_ and _target_ domains are the same, but note the base domain and sub-domain situations.
 
 **example 1:**
 
@@ -86,7 +86,7 @@ No, because base domain is not the same, one is `example.com`, another is `examp
 * source: `http://cdn.example.com/index.html`
 * target: `http://static.example.com/image.png`
 
-Base domain is the same, but the subdomain part is not. So depend on option "Treat subdomains as different domains", aka _stict mode_. If the option is checked, the result is no, otherwise yes.
+Base domain is the same, but the subdomain part is not. So it depends on the option "Treat subdomains as different domains", aka _strict mode_. If the option is checked, the result is no, otherwise yes.
 
 ## Policy
 
@@ -95,7 +95,7 @@ Suppose in this case
 * source: `http://www.example.com/index.html`
 * target: `http://www.mozilla.org/firefox-logo.png`
 
-Each policy mean
+Each policy means
 
 * skip: No change, keep it as `http://www.example.com/index.html`.
 * remove: Don't send the header.
@@ -105,7 +105,7 @@ Each policy mean
 * target domain: Change to `http://mozilla.org/`, like _source domain_.
 * target url: Change to `http://www.mozilla.org/firefox-logo.png`.
 
-Note that if the url is IP address like `http://127.0.0.1/index.html`, _source domain_ and _target domain_ just like _source host_ and _target host_.
+Note that if the URL is an IP address like `http://127.0.0.1/index.html`, _source domain_ and _target domain_ are just like _source host_ and _target host_.
 
 ## Priority
 
@@ -115,27 +115,25 @@ Some sites functions may rely on the `Referer` string, so if you find any page b
 * Switch the default policy, find if it work on another policy.
 * Write a custom rule for that site.
 
-Custom rules have higher priority than default policy. That is if don't find any match custom rule, then use default policy.
+Custom rules have a higher priority than the default policy. That is, if there is no matching custom rule, then the default policy will be applied.
 
 ## Rules
 
-There GUI tools for manager custom rules. Each rule have follow fields:
+There is a GUI manager to edit custom rules. Each rule has the following fields:
 
 * source
 * target
 * value
 * comment
 
-_source_ and _target_ is wildcard or regular expression, both should **match the whole url**. 
+_source_ and _target_ are wildcard or regular expression, both should **match the entire URL**. 
 
-If starts with and ends with `/`, then is treat as regular expression, otherwise is wildcard.
+If either expressions starts and ends with a forward slash `/`, then it is treat as a regular expression, otherwise it is treated as a wildcard.
 
-Wildcard finally will be compile to regular expression, so there are no performance difference.
+Wildcards will be compiled into regular expressions, so there are no performance differences.
 
-For example, `http://*.google.com/*` is equals to `/^http:\/\/.*.google.com\/.*$/`.
+For example, `http://*.google.com/*` is equal to `/^http:\/\/.*.google.com\/.*$/`.
 
-Notice, if you use wildcard `http://*.google.com/*`, it just match the subdomains url, not include the base domain *google.com*, so if you want to match the base domain, you must add another rule, then set the value to `http://google.com/*`.
+Any literal use of asterisks or question marks in wildcard expressions must be escaped with a backslash `\`.
 
-Or you can use regular expression `/^https?://(?:[^/]+\.)*google\.com/.*$/`, this also can match http and https protocol.
-
-
+Note, if you use the wildcard expression `http://*.google.com/*`, it just matches the subdomains of the URL, not including the base domain itself (*google.com*).  If you want to match the base domain, you must add another rule and set the appropriate expression to `http://google.com/*`.  Alternatively, you can use regular expression `/^https?://(?:[^/]+\.)*google\.com/.*$/`; this will also match http and https protocols.

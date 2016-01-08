@@ -119,16 +119,16 @@ Custom rules have a higher priority than the default policy. That is, if there i
 
 ## Rules
 
-There is a GUI manager to edit custom rules. Each rule has the following fields:
+There is a GUI rule manager to edit custom rules. Changed to rules are applied immediately, even before closing the rule manager.  Each rule has the following fields:
 
 * source
 * target
 * value
 * comment
 
-_source_ and _target_ are wildcard or regular expression, both should **match the entire URL**. 
+_source_ and _target_ are wildcard or regular expressions, both must **match the entire URL**. 
 
-If either expressions starts and ends with a forward slash `/`, then it is treat as a regular expression, otherwise it is treated as a wildcard.
+If either expression starts and ends with a forward slash `/`, then it is treated as a regular expression; otherwise it is treated as a wildcard.
 
 Wildcards will be compiled into regular expressions, so there are no performance differences.
 

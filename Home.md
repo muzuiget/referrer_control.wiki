@@ -1,1 +1,1 @@
-Move to [docs/Usage](https://github.com/muzuiget/referrer_control/blob/master/docs/en-US/Usage.md)
+Move to [docs/Usage](https://github.com/muzuiget/referrer_control/blob/master/docs/)
